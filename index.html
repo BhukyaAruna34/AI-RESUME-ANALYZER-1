@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+.matched{
+    display:inline-block;
+    background:green;
+    color:white;
+    padding:8px 15px;
+    margin:5px;
+    border-radius:20px;
+}
+
+.missing{
+    display:inline-block;
+    background:red;
+    color:white;
+    padding:8px 15px;
+    margin:5px;
+    border-radius:20px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1 style="color:red;">🤖 AI Resume Analyzer</h1>
+    <p>Upload your resume and compare it with a Job Description.</p>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <label><b>Upload Resume (PDF)</b></label><br><br>
+
+        <input type="file" name="resume" required><br><br>
+
+        <label><b>Job Description</b></label><br><br>
+
+        <textarea
+            name="job_description"
+            rows="8"
+            placeholder="Paste Job Description here..."
+            required></textarea>
+
+        <br><br>
+
+        <button type="submit">Analyze Resume</button>
+
+    </form>
+
+    <hr>
+
+    <h2>⭐ ATS Score</h2>
+
+    <div class="progress">
+        <div class="progress-bar" style="width: {{ ats_score }}%;">
+            {{ ats_score }}%
+        </div>
+    </div>
+
+    <hr>
+
+    <h2>📄 Resume Text</h2>
+
+    <pre>{{ resume_text }}</pre>
+
+    <hr>
+
+    <h2>✅ Matched Skills</h2>
+
+    {% if matched_skills %}
+    <div class="skills-container">
+        {% for skill in matched_skills %}
+            <span class="matched">{{ skill }}</span>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p>No matched skills found.</p>
+    {% endif %}
+
+    <hr>
+
+    <h2>❌ Missing Skills</h2>
+
+    {% if missing_skills %}
+    <div class="skills-container">
+        {% for skill in missing_skills %}
+            <span class="missing">{{ skill }}</span>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p>No missing skills.</p>
+    {% endif %}
+
+    <hr>
+
+    <h2>💡 Suggestions</h2>
+
+    <p>{{ suggestions }}</p>
+
+    <footer>
+        <hr>
+        <p>© 2026 AI Resume Analyzer | Developed by Bhukya Aruna</p>
+    </footer>
+
+</div>
+
+</body>
+</html>
